@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemesanan Tiket Bus</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select, button {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 4px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Pemesanan Tiket Bus</h1>
+        <form id="bookingForm">
+            <label for="departure">Kota Keberangkatan:</label>
+            <select id="departure" required>
+                <option value="">Pilih Kota</option>
+                <option value="Jakarta">Jakarta</option>
+                <option value="Bandung">Bandung</option>
+                <option value="Surabaya">Surabaya</option>
+                <option value="Yogyakarta">Yogyakarta</option>
+            </select>
+
+            <label for="arrival">Kota Tujuan:</label>
+            <select id="arrival" required>
+                <option value="">Pilih Kota</option>
+                <option value="Jakarta">Jakarta</option>
+                <option value="Bandung">Bandung</option>
+                <option value="Surabaya">Surabaya</option>
+                <option value="Yogyakarta">Yogyakarta</option>
+            </select>
+
+            <label for="date">Tanggal Keberangkatan:</label>
+            <input type="date" id="date" required>
+
+            <label for="passengers">Jumlah Penumpang:</label>
+            <input type="number" id="passengers" min="1" max="10" required>
+
+            <button type="submit">Pesan Tiket</button>
+        </form>
+        <div id="result" class="result">
+            <h3>Konfirmasi Pemesanan</h3>
+            <p id="summary"></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('bookingForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const departure = document.getElementById('departure').value;
+            const arrival = document.getElementById('arrival').value;
+            const date = document.getElementById('date').value;
+            const passengers = document.getElementById('passengers').value;
+            
+            if (departure === arrival) {
+                alert('Kota keberangkatan dan tujuan tidak boleh sama!');
+                return;
+            }
+            
+            const summary = `Rute: ${departure} ke ${arrival}<br>Tanggal: ${date}<br>Jumlah Penumpang: ${passengers}<br>Total Harga: Rp${passengers * 50000} (estimasi)`;
+            document.getElementById('summary').innerHTML = summary;
+            document.getElementById('result').style.display = 'block';
+            
+            alert('Pemesanan berhasil! (Ini simulasi, hubungi operator bus untuk konfirmasi.)');
+        });
+    </script>
+</body>
+</html>
